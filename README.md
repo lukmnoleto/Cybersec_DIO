@@ -122,10 +122,6 @@ echo -e "123456\nmsfadmin\nWelcome123\npassword" > senhas_spray.txt
 > [!NOTE]
 > A permissão de sessão nula (`''`/`''`) no Samba permitiu listar contas e compartilhamentos sem autenticação. Na mitigação, recomenda-se configurar `restrict anonymous = 2` e `map to guest = never`.
 
-#### Contas de usuário enumeradas:
-
-A maioria são contas internas de sistema/serviço (bin, daemon, sys, www-data, sshd, postfix, etc.). Para o laboratório, vale priorizar as contas com RID alto (criadas para uso/aplicação, acima de 0xbb8 = 3000) e algumas contas administrativas/de serviço:
-
 ### Execução do *Password Spraying* no SMB
 
 ```bash
@@ -140,7 +136,7 @@ medusa -h 192.168.56.103 -U smb_users.txt -P senhas_spray.txt -M smbnt -t 2 -T 5
  <img width="816" height="452" alt="image" src="https://github.com/user-attachments/assets/9be20af1-7ba6-488a-a1b0-04237404bb50" />
  
 ---
-## 6.Recomendações de Mitigação
+## 6. Recomendações de Mitigação
 
 | Serviço / Vetor                      | Medidas de Defesa Recomendadas                                                                                                                                                                                      |
 | :----------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
