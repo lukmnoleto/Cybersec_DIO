@@ -47,7 +47,7 @@ medusa -h 192.168.56.103 -U users.txt -P pass.txt -M ftp -t 6
 ```bash
 ftp 192.168.56.103
 ```
-msfadmin (*(Usuário: msfadmin e Senha: msfadmin)*)
+*(Usuário: msfadmin e Senha: msfadmin)*
 
 <img width="1360" height="747" alt="image" src="https://github.com/user-attachments/assets/c0cace68-2ee9-4efa-bde0-cad80460183d" />
 
@@ -128,10 +128,8 @@ A maioria são contas internas de sistema/serviço (bin, daemon, sys, www-data, 
 
 ### Execução do *Password Spraying* no SMB
 
-
-
 ```bash
-edusa -h 192.168.56.103 -U smb_users.txt -P senhas_spray.txt -M smbnt -t 2 -T 50  
+medusa -h 192.168.56.103 -U smb_users.txt -P senhas_spray.txt -M smbnt -t 2 -T 50  
 ```
 <img width="902" height="742" alt="image" src="https://github.com/user-attachments/assets/f405a697-e891-4179-97f8-feba9d08a672" />
 **Credencial encontrada:**
@@ -140,6 +138,7 @@ edusa -h 192.168.56.103 -U smb_users.txt -P senhas_spray.txt -M smbnt -t 2 -T 50
  ```
 **Validação de acesso:**
  <img width="816" height="452" alt="image" src="https://github.com/user-attachments/assets/9be20af1-7ba6-488a-a1b0-04237404bb50" />
+ 
 ---
 ## 6.Recomendações de Mitigação
 
@@ -149,6 +148,7 @@ edusa -h 192.168.56.103 -U smb_users.txt -P senhas_spray.txt -M smbnt -t 2 -T 50
 | **Formulário Web / DVWA (`80/tcp`)** | Aplicar *rate limiting* por IP e por conta; bloqueio temporário (*account lockout*); **MFA/2FA**; CAPTCHA adaptativo; *tokens* anti-CSRF; mensagens de erro genéricas; *hash* seguro (**Argon2id** ou **bcrypt**).  |
 | **SMB (`139/445/tcp`)**              | Desabilitar SMBv1; bloquear sessões nulas (`restrict anonymous = 2`, `map to guest = never`); restringir a porta `445/tcp` por firewall/VLAN; monitorar falhas repetidas em múltiplas contas (*password spraying*). |
 
+ ---
 ## 7. Aprendizados e Conclusão
 
 - **Enumeração reduz esforço:** identificar usuários válidos com `enum4linux` evita tentativas desnecessárias e torna os testes muito mais direcionados.
