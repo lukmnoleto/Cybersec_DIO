@@ -56,14 +56,17 @@ Contas com **RID alto** (acima de `0xbb8` = 3000) e contas relevantes para os te
 - `user` (`rid:[0xbba]`) — conta de usuário comum
 - `service` (`rid:[0xbbc]`) — conta de serviço
 - `root`, `postgres`, `ftp` (relevantes dependendo do serviço testado)
-- 
+  
 #### Extração automática dos usuários do `enum4_output.txt`
 
+```bash
 grep '^user:\[' enum4_output.txt | sed -E 's/^user:\[([^]]+)\].*/\1/' | sort -u > ~/dio-medusa-lab/wordlists/smb_users.txt
 cat ~/dio-medusa-lab/wordlists/smb_users.txt
+```
 
-Note
-A permissão de sessão nula (''/'') no Samba permitiu listar contas e compartilhamentos sem autenticação. Na mitigação, recomenda-se configurar restrict anonymous = 2 e map to guest = never.
+
+> [!NOTE]
+> A permissão de sessão nula (`''`/`''`) no Samba permitiu listar contas e compartilhamentos sem autenticação. Na mitigação, recomenda-se configurar `restrict anonymous = 2` e `map to guest = never`.
 
 #### Contas de usuário enumeradas:
 
