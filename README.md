@@ -27,14 +27,55 @@ ifconfig
 
 ## 2. Reconhecimento
 
-#### Mapeamento de serviços ativos
+### Mapeamento de serviços ativos
 
 ```bash
 nmap -sV 192.168.56.103
 ```
 <img width="937" height="630" alt="image" src="https://github.com/user-attachments/assets/96d09124-ce67-4fbd-87a1-63c5dae5b2f0" />
+
 Portas alvos identificadas: 21/ftp (vsFTPd 2.3.4), 80/http (Apache), 139/445 (Samba smbd).
-#### Criando Wordlist
+### Enumeração inicial com `enum4linux`
+
+```bash
+enum4linux -a 192.168.56.103 | tee enum4_output.txt
+```
+### Principais achados observados no laboratório
+
+| Item                             | Resultado observado                                    |
+| :------------------------------- | :----------------------------------------------------- |
+| **Domínio / Workgroup**          | `WORKGROUP`                                            |
+| **Sessão nula (*Null Session*)** | Permitida (`username ''`, `password ''`)               |
+| **Serviço / SO**                 | `Samba 3.0.20-Debian`                                  |
+| **Compartilhamento acessível**   | `//192.168.56.103/tmp` (`Mapping: OK`, `Listing: OK`)  |
+| **Compartilhamentos negados**    | `print$`, `opt`, `ADMIN$` (`DENIED`)                   |
+| **Usuários enumerados**          | 35 contas no total (maioria contas de serviço/sistema) |
+
+Contas com **RID alto** (acima de `0xbb8` = 3000) e contas relevantes para os testes:
+- `msfadmin` (`rid:[0xbb8]`) — conta padrão do Metasploitable 2
+- `user` (`rid:[0xbba]`) — conta de usuário comum
+- `service` (`rid:[0xbbc]`) — conta de serviço
+- `root`, `postgres`, `ftp` (relevantes dependendo do serviço testado)
+- 
+#### Extração automática dos usuários do `enum4_output.txt`
+
+grep '^user:\[' enum4_output.txt | sed -E 's/^user:\[([^]]+)\].*/\1/' | sort -u > ~/dio-medusa-lab/wordlists/smb_users.txt
+cat ~/dio-medusa-lab/wordlists/smb_users.txt
+
+Note
+A permissão de sessão nula (''/'') no Samba permitiu listar contas e compartilhamentos sem autenticação. Na mitigação, recomenda-se configurar restrict anonymous = 2 e map to guest = never.
+
+#### Contas de usuário enumeradas:
+
+A maioria são contas internas de sistema/serviço (bin, daemon, sys, www-data, sshd, postfix, etc.). Para o laboratório, vale priorizar as contas com RID alto (criadas para uso/aplicação, acima de 0xbb8 = 3000) e algumas contas administrativas/de serviço:
+
+msfadmin (rid:[0xbb8]) — conta padrão do Metasploitable 2
+user (rid:[0xbba]) — conta de usuário comum
+service (rid:[0xbbc]) — conta de serviço
+root, postgres, ftp (relevantes dependendo do serviço testado)
+
+### Criando Wordlist
+
 ```bash
 mkdir -p ~/dio-medusa-lab/wordlists
 cd ~/dio-medusa-lab
